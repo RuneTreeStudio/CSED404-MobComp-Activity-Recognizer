@@ -2,6 +2,7 @@ package com.example.har
 
 /**
  * Majority vote over the last [size] predictions (ties go to the most recent label).
+ * With the default size of 3, a new label is reported once 2 of the last 3 predictions agree.
  * Suppresses single-window flickers at the cost of ~1 stride of extra latency.
  */
 class MajoritySmoother(private val size: Int = HarConfig.SMOOTHING_WINDOW) {

@@ -4,7 +4,7 @@ Dataset: `Full_dataset_7.zip`
 
 | Class | Segments | Duration (s) | Rate lin / grav / gyro (Hz) |
 |---|---|---|---|
-| 0 Other | 15 | 632.1 | 100.0 / 100.0 / 500.2 |
+| 0 Squatting | 15 | 632.1 | 100.0 / 100.0 / 500.2 |
 | 1 Walking | 1 | 608.1 | 100.0 / 100.0 / 500.1 |
 | 2 Running | 1 | 607.6 | 100.0 / 100.0 / 500.1 |
 | 3 Standing | 1 | 644.3 | 100.0 / 100.0 / 500.1 |
@@ -118,11 +118,11 @@ Dataset: `Full_dataset_7.zip`
 ## Held-out test results
 - Accuracy = **0.997**, macro-F1 = 0.997
 - Self-check: reloading the shipped `har_model.txt` + `har_scale.txt` changed 0 / 879 predictions
-- Desktop cost per window: features 0.32 ms, scale + predict 0.09 ms
+- Desktop cost per window: features 0.30 ms, scale + predict 0.05 ms
 
 | Class | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
-| Other | 1.000 | 1.000 | 1.000 | 135 |
+| Squatting | 1.000 | 1.000 | 1.000 | 135 |
 | Walking | 1.000 | 0.991 | 0.996 | 114 |
 | Running | 1.000 | 1.000 | 1.000 | 114 |
 | Standing | 1.000 | 1.000 | 1.000 | 117 |
@@ -132,9 +132,9 @@ Dataset: `Full_dataset_7.zip`
 
 Confusion matrix (rows = true label, columns = predicted label):
 
-| true \ pred | Other | Walking | Running | Standing | Sitting | Upstairs | Downstairs |
+| true \ pred | Squatting | Walking | Running | Standing | Sitting | Upstairs | Downstairs |
 |---|---|---|---|---|---|---|---|
-| **Other** | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Squatting** | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **Walking** | 0 | 113 | 0 | 0 | 0 | 0 | 1 |
 | **Running** | 0 | 0 | 114 | 0 | 0 | 0 | 0 |
 | **Standing** | 0 | 0 | 0 | 117 | 0 | 0 | 0 |

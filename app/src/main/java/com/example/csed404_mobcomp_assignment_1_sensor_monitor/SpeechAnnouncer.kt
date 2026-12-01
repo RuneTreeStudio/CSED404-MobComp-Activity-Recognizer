@@ -20,7 +20,7 @@ class SpeechAnnouncer(context: Context) : TextToSpeech.OnInitListener {
     var isReady = false
         private set
 
-    var repeatIntervalMs = 5_000L
+    var repeatIntervalMs = 2_000L
 
     private var lastLabel: String? = null
     private var lastSpokenAt = 0L
@@ -38,6 +38,8 @@ class SpeechAnnouncer(context: Context) : TextToSpeech.OnInitListener {
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build(),
         )
+        // Slightly faster speech keeps each label short enough to repeat every ~2 s without overlapping.
+        tts.setSpeechRate(SPEECH_RATE)
         isReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
         Log.i(TAG, "TextToSpeech ready=$isReady")
     }
@@ -64,5 +66,6 @@ class SpeechAnnouncer(context: Context) : TextToSpeech.OnInitListener {
 
     companion object {
         private const val TAG = "HarSpeech"
+        private const val SPEECH_RATE = 1.2f
     }
 }

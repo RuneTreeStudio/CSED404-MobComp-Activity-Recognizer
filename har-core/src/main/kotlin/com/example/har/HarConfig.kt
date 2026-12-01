@@ -34,9 +34,12 @@ object HarConfig {
     val SENSOR_NAMES = listOf("lin", "grav", "gyro")
 }
 
-/** The 7 activity classes of Assignment 1 (ids are the CSV class column). */
+/**
+ * The 7 activity classes of Assignment 1 (ids are the CSV class column). Class 0 is the assignment's
+ * "Other" slot; the activity actually recorded for it in this dataset is squatting.
+ */
 enum class ActivityClass(val id: Int, val label: String) {
-    OTHER(0, "Other"),
+    SQUATTING(0, "Squatting"),
     WALKING(1, "Walking"),
     RUNNING(2, "Running"),
     STANDING(3, "Standing"),

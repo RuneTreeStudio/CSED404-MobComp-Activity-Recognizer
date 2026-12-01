@@ -44,7 +44,7 @@ The flow is `MainActivity` → `CollectorActivity` → `SensorCollectorService` 
 - **Recording.** The manager's state machine is `IDLE → DELAYED_START_COUNTDOWN → RECORDING ⇄ PAUSED → IDLE`. Each start or resume opens a sub-segment with its own `HandlerThread` and wake lock.
 - **Trimming.** The first and last 10 s of every sub-segment are discarded, based on the sensor event timestamps in µs.
 - **Writing.** Samples are written only on **stop**. Files go to `getExternalFilesDir/<studentId>/<classId>/{linear,gravity,gyro}.csv`, one row per sample: `class,timestamp_us,x,y,z` with values in `%.9e` format.
-- **Class ids.** 0 Other, 1 Walking, 2 Running, 3 Standing, 4 Sitting, 5 Upstairs, 6 Downstairs.
+- **Class ids.** 0 Squatting, 1 Walking, 2 Running, 3 Standing, 4 Sitting, 5 Upstairs, 6 Downstairs. Class 0 is the assignment's "Other" slot; the user recorded squatting for it. Keep ids 0–6 as recorded; only the display name of id 0 differs from the assignment's table.
 - **Duration bookkeeping.** The accumulated duration per class is stored in the `app_prefs` SharedPreferences under `total_duration_class_<id>`. Starting a new recording for a class deletes that class's existing CSVs.
 
 ### Assignment 2: classifier
@@ -53,8 +53,8 @@ The flow is `MainActivity` → `DetectorActivity` (UI only) → `ClassifierServi
 
 `RealtimeClassifier` uses three threads:
 1. **`HarSensorThread`** (a `HandlerThread`). `onSensorChanged` only calls `TripleBuffer.write`: it converts the timestamp from ns to µs, does no allocation and never blocks.
-2. **`HarInferenceThread`** runs `TripleBuffer.consume`. Each window is the previous chunk plus the latest chunk (W = 2 s, stride Δ = 1 s). It goes through `WindowFeaturizer` → `MinMaxScaler` → `SvmClassifier.predict` (`svm_predict_probability`) → `MajoritySmoother`.
-3. **The main thread** handles the UI and `SpeechAnnouncer` (TTS). Speech fires when the label changes, otherwise every 5 s.
+2. **`HarInferenceThread`** runs `TripleBuffer.consume`. Each window is the previous chunk plus the latest chunk (W = 2 s, stride Δ = 1 s). It goes through `WindowFeaturizer` → `MinMaxScaler` → `SvmClassifier.predict` (`svm_predict_probability`) → `MajoritySmoother`. The smoother is a plain majority vote: a label is reported once 2 of the last 3 predictions agree. There is deliberately no confidence-based shortcut.
+3. **The main thread** handles the UI and `SpeechAnnouncer` (TTS, rate 1.2). Speech fires as soon as the label changes, otherwise every 2 s.
 
 **`TripleBuffer`.** There are exactly three preallocated 1-s chunks, passed between the two worker threads through the `ready` and `free` queues.
 - If the consumer is behind, the producer **drops the oldest ready chunk** instead of blocking.

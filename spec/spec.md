@@ -9,6 +9,7 @@ All numbers below come from `trainer/out/report.md`, which the trainer writes. R
 | Item | Choice |
 |---|---|
 | Classifier | SVM, C-SVC, **RBF kernel**, one-vs-one multi-class (7 classes) |
+| Classes | 0 **Squatting**, 1 Walking, 2 Running, 3 Standing, 4 Sitting, 5 Upstairs, 6 Downstairs. Class 0 is the assignment's "Other" slot; the activity recorded for it was squatting. |
 | Library | **LibSVM 3.35, Java** (https://github.com/cjlin1/libsvm, Maven `tw.edu.ntu.csie:libsvm:3.35`), used in **API mode** |
 | Training | `svm_train()` in the desktop trainer (`:trainer` module) |
 | Runtime | `svm_load_model()` reads the model from APK assets; `svm_predict_probability()` runs on the phone (`:app`) |
@@ -56,8 +57,8 @@ The full index-to-name list is in `trainer/out/report.md`, for example `1 = lin_
 | Probability estimates | on (`-b 1`; Platt scaling, pairwise coupling) |
 | Other LibSVM parameters | eps = 0.001, shrinking = 1, cache = 200 MB |
 | Model selection | Grouped 5-fold cross-validation over training blocks. Coarse grid: log₂C ∈ [−1, 11] and log₂γ ∈ [−11, 1] in steps of 2. Then a fine grid of ±1 in steps of 0.5 around the best cell. CV accuracy = 0.998 |
-| Runtime smoothing | Majority vote over the last 3 window predictions |
-| Speech output | Speaks the smoothed label when it changes, and repeats it every 5 s otherwise |
+| Runtime smoothing | Majority vote: a label is reported once 2 of the last 3 window predictions agree |
+| Speech output | Speaks the label as soon as it changes, and repeats it every 2 s otherwise. TextToSpeech rate 1.2, `QUEUE_FLUSH` |
 
 ## 4. Train/test split and confusion matrix (`confmat/`)
 

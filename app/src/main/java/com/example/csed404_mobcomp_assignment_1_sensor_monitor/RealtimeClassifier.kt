@@ -26,7 +26,7 @@ import com.example.har.WindowFeaturizer
  *     triple buffer's monitoring chunk - O(1), no allocation, never blocks.
  *  2. "HarInferenceThread": takes completed chunks, forms the W = 2 s window from the previous and the
  *     latest chunk (stride Δ = 1 s), resamples -> 81 features -> min-max scaling (training ranges)
- *     -> LibSVM svm_predict_probability -> majority smoothing.
+ *     -> LibSVM svm_predict_probability -> majority smoothing (2 of the last 3).
  *  3. Main thread: receives results through [onResult] / [onStats] for UI + speech only.
  *
  * Sampling therefore continues uninterrupted while a classification is running; if inference ever
