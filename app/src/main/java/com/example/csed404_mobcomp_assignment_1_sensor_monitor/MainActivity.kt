@@ -2,7 +2,6 @@ package com.example.csed404_mobcomp_assignment_1_sensor_monitor
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.csed404_mobcomp_assignment_1_sensor_monitor.databinding.ActivityMainBinding
 
@@ -19,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnStartDetecting.setOnClickListener {
-            Toast.makeText(this, "Phase 2: Real-time Classifier", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, DetectorActivity::class.java))
         }
     }
 }

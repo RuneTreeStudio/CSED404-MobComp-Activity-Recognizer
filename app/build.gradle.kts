@@ -48,6 +48,8 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Shared windowing / features / scaler / SVM / triple buffer (also used by :trainer)
+    implementation(project(":har-core"))
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

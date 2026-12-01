@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+.kotlin
+/har-core/build
+/trainer/build
+/submission

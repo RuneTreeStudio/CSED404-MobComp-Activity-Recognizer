@@ -71,6 +71,9 @@ class CollectorActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        
         binding = ActivityCollectorBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

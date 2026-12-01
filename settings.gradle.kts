@@ -24,4 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "CSED404-MobComp-Assignment-1-Sensor-monitor"
 include(":app")
+include(":har-core")
+include(":trainer")
  

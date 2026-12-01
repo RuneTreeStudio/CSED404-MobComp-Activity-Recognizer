@@ -156,7 +156,7 @@ class SensorCollectorManager(
 
     private fun startSubSegment() {
         wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SensorMonitor::RecordingLock")
-        wakeLock?.acquire(20 * 60 * 1000L /*10 minutes max per sub segment*/)
+        wakeLock?.acquire(20 * 60 * 1000L /*20 minutes max per sub segment*/)
 
         handlerThread = HandlerThread("SensorCollectorThread").apply { start() }
         sensorHandler = Handler(handlerThread!!.looper)
